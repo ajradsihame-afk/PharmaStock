@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : PharmaStock
+    Fichier : menu_popup_detail.xml
+    Description : PopupMenu de la fiche médicament
+    Responsable(s) :
+    - Fetouaki younes
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/popup_modifier"
+        android:title="@string/menu_modifier" />
+    <item
+        android:id="@+id/popup_supprimer"
+        android:title="@string/menu_supprimer" />
+</menu>

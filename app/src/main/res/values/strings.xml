@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : PharmaStock
+    Fichier : strings.xml
+    Description : Textes de l'application
+    Responsable(s) :
+    - Younes Fetouaki
+-->
+<resources>
+    <string name="app_name">PharmaStock</string>
+
+    <!-- Login -->
+    <string name="login_title">Connexion</string>
+    <string name="hint_username">Identifiant</string>
+    <string name="hint_password">Mot de passe</string>
+    <string name="btn_login">Se connecter</string>
+    <string name="err_login">Identifiant ou mot de passe incorrect</string>
+    <string name="err_empty">Veuillez remplir tous les champs</string>
+
+    <!-- Accueil -->
+    <string name="welcome">Bonjour, %1$s</string>
+    <string name="stat_total">Médicaments</string>
+    <string name="stat_low">Stock faible</string>
+    <string name="stat_expiring">Péremption proche</string>
+    <string name="btn_medicaments">Médicaments</string>
+    <string name="btn_mouvements">Mouvements de stock</string>
+    <string name="menu_deconnexion">Déconnexion</string>
+    <string name="menu_apropos">À propos</string>
+    <string name="logout_title">Déconnexion</string>
+    <string name="logout_msg">Voulez-vous vraiment vous déconnecter ?</string>
+    <string name="about_msg">PharmaStock - Gestion du stock d\'une pharmacie\nGroupe 8 : Sihame Ajrad, Oumayma Faria, Younes Fetouaki, Aamer Reffouch</string>
+    <string name="yes">Oui</string>
+    <string name="no">Non</string>
+    <string name="ok">OK</string>
+
+    <!-- Liste -->
+    <string name="title_liste">Médicaments</string>
+    <string name="hint_search">Rechercher un médicament</string>
+    <string name="btn_add">+ Ajouter</string>
+    <string name="all_categories">Toutes</string>
+    <string name="qty_label">Qté : %1$d</string>
+
+    <!-- Détail -->
+    <string name="title_detail">Fiche du médicament</string>
+    <string name="label_categorie">Catégorie</string>
+    <string name="label_quantite">Quantité</string>
+    <string name="label_prix">Prix (MAD)</string>
+    <string name="label_seuil">Seuil d\'alerte</string>
+    <string name="label_expiration">Date d\'expiration</string>
+    <string name="label_fournisseur">Fournisseur</string>
+    <string name="label_ordonnance">Ordonnance requise</string>
+    <string name="btn_options">Options ⋮</string>
+    <string name="btn_mouvement">Enregistrer un mouvement</string>
+    <string name="menu_modifier">Modifier</string>
+    <string name="menu_supprimer">Supprimer</string>
+    <string name="delete_title">Suppression</string>
+    <string name="delete_msg">Voulez-vous supprimer %1$s ?</string>
+
+    <!-- Ajout / Modification -->
+    <string name="title_ajout">Ajouter un médicament</string>
+    <string name="title_modif">Modifier le médicament</string>
+    <string name="hint_nom">Nom du médicament</string>
+    <string name="hint_prix">Prix (MAD)</string>
+    <string name="hint_quantite">Quantité en stock</string>
+    <string name="hint_seuil">Seuil d\'alerte</string>
+    <string name="hint_fournisseur">Fournisseur</string>
+    <string name="hint_date">Date d\'expiration</string>
+    <string name="chk_ordonnance">Ordonnance requise</string>
+    <string name="btn_save">Enregistrer</string>
+    <string name="btn_cancel">Annuler</string>
+    <string name="err_required">Champ obligatoire</string>
+    <string name="err_number">Valeur invalide</string>
+
+    <!-- Mouvement de stock -->
+    <string name="title_mouvement">Mouvement de stock</string>
+    <string name="label_medicament">Médicament</string>
+    <string name="rb_entree">Entrée (réception)</string>
+    <string name="rb_sortie">Sortie (vente)</string>
+    <string name="hint_qte_mvt">Quantité</string>
+    <string name="hint_date_mvt">Date</string>
+    <string name="hint_heure">Heure</string>
+    <string name="btn_valider">Valider</string>
+    <string name="err_qty">Quantité invalide</string>
+    <string name="err_stock">Quantité supérieure au stock disponible</string>
+    <string name="type_entree">Entrée</string>
+    <string name="type_sortie">Sortie</string>
+    <string name="mvt_confirm_title">Confirmation</string>
+    <string name="mvt_confirm_msg">%1$s de %2$d unité(s) de %3$s ?</string>
+</resources>

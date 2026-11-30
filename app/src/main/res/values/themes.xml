@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : PharmaStock
+    Fichier : themes.xml
+    Description : Thème global de l'application
+    Responsable(s) :
+    - Oumayma Faria
+-->
+<resources>
+    <style name="Theme.PharmaStock" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryDark">@color/primary_dark</item>
+        <item name="colorAccent">@color/accent</item>
+        <item name="android:windowBackground">@color/background</item>
+    </style>
+</resources>
