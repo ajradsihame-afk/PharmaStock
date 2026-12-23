@@ -98,8 +98,7 @@ public class ListeMedicamentsActivity extends AppCompatActivity {
         listView.setOnItemClickListener((parent, view, pos, id) -> {
             Medicament m = affiches.get(pos);
             Intent intent = new Intent(this, DetailMedicamentActivity.class);
-            intent.putExtra("nom_medicament", m.getNom());
-            intent.putExtra("position", DataStore.medicaments.indexOf(m));
+            intent.putExtra("id_medicament", m.getId());
             launcher.launch(intent);
         });
 
@@ -120,7 +119,7 @@ public class ListeMedicamentsActivity extends AppCompatActivity {
 
         affiches.clear();
         libelles.clear();
-        for (Medicament m : DataStore.medicaments) {
+        for (Medicament m : DataStore.getAll(this)) {
             boolean okNom = m.getNom().toLowerCase().contains(q);
             boolean okCat = toutes || m.getCategorie().equals(cat);
             if (okNom && okCat) {

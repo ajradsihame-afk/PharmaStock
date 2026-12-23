@@ -63,10 +63,11 @@ public class AccueilActivity extends AppCompatActivity {
     }
 
     private void majIndicateurs() {
-        int total = DataStore.medicaments.size();
+        java.util.List<Medicament> tous = DataStore.getAll(this);
+        int total = tous.size();
         int faible = 0;
         int peremption = 0;
-        for (Medicament m : DataStore.medicaments) {
+        for (Medicament m : tous) {
             if (m.isStockFaible()) faible++;
             if (m.isProcheExpiration()) peremption++;
         }

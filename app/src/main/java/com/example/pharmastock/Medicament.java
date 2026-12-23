@@ -1,17 +1,26 @@
 /*
  * Projet : PharmaStock
  * Fichier : Medicament.java
- * Description : Classe modèle représentant un médicament
+ * Description : Entité Room représentant un médicament (table "medicament")
  * Responsable(s) :
  * - Ajrad Sihame
  */
 package com.example.pharmastock;
 
+import androidx.room.Entity;
+import androidx.room.Ignore;
+import androidx.room.PrimaryKey;
+
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
 
+@Entity(tableName = "medicament")
 public class Medicament {
+
+    @PrimaryKey(autoGenerate = true)
+    private int id;
+
     private String nom;
     private String categorie;
     private int quantite;
@@ -21,6 +30,10 @@ public class Medicament {
     private String fournisseur;
     private boolean ordonnance;
 
+    /** Constructeur vide utilisé par Room pour relire la base. */
+    public Medicament() { }
+
+    @Ignore
     public Medicament(String nom, String categorie, int quantite, double prix,
                       int seuilAlerte, String dateExpiration, String fournisseur,
                       boolean ordonnance) {
@@ -34,6 +47,8 @@ public class Medicament {
         this.ordonnance = ordonnance;
     }
 
+    public int getId() { return id; }
+    public void setId(int id) { this.id = id; }
     public String getNom() { return nom; }
     public void setNom(String nom) { this.nom = nom; }
     public String getCategorie() { return categorie; }
