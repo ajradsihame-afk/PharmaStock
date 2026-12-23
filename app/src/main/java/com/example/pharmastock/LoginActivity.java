@@ -38,7 +38,8 @@ public class LoginActivity extends AppCompatActivity {
                 return;
             }
 
-            if (user.equals("admin") && pass.equals("1234")) {
+            Utilisateur u = AppDatabase.get(this).utilisateurDao().findByLogin(user);
+            if (u != null && u.getMotDePasse().equals(Utilisateur.hash(pass))) {
                 Intent intent = new Intent(this, AccueilActivity.class);
                 intent.putExtra("username", user);
                 startActivity(intent);

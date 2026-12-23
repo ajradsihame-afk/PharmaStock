@@ -23,7 +23,7 @@ public class DetailMedicamentActivity extends AppCompatActivity {
 
     private TextView tvNom, tvCategorie, tvQuantite, tvPrix, tvSeuil,
             tvExpiration, tvFournisseur, tvOrdonnance;
-    private String nom;
+    private int idMedicament;
     private Medicament med;
 
     // Retour de la modification ou du mouvement de stock
@@ -31,10 +31,6 @@ public class DetailMedicamentActivity extends AppCompatActivity {
             registerForActivityResult(new ActivityResultContracts.StartActivityForResult(),
                     result -> {
                         if (result.getResultCode() == RESULT_OK) {
-                            if (result.getData() != null) {
-                                String nouveauNom = result.getData().getStringExtra("nom_medicament");
-                                if (nouveauNom != null) nom = nouveauNom;
-                            }
                             setResult(RESULT_OK);
                         }
                         afficher();
@@ -62,11 +58,11 @@ public class DetailMedicamentActivity extends AppCompatActivity {
         Button btnMouvement = findViewById(R.id.btnMouvement);
         Button btnOptions = findViewById(R.id.btnOptions);
 
-        nom = getIntent().getStringExtra("nom_medicament");
+        idMedicament = getIntent().getIntExtra("id_medicament", -1);
 
         btnMouvement.setOnClickListener(v -> {
             Intent intent = new Intent(this, MouvementStockActivity.class);
-            intent.putExtra("nom_medicament", nom);
+            intent.putExtra("id_medicament", idMedicament);
             launcher.launch(intent);
         });
 
@@ -78,8 +74,7 @@ public class DetailMedicamentActivity extends AppCompatActivity {
                 if (item.getItemId() == R.id.popup_modifier) {
                     Intent intent = new Intent(this, AjoutModifMedicamentActivity.class);
                     intent.putExtra("mode", "modification");
-                    intent.putExtra("nom_medicament", nom);
-                    intent.putExtra("position", DataStore.medicaments.indexOf(med));
+                    intent.putExtra("id_medicament", idMedicament);
                     launcher.launch(intent);
                     return true;
                 } else if (item.getItemId() == R.id.popup_supprimer) {
@@ -93,7 +88,7 @@ public class DetailMedicamentActivity extends AppCompatActivity {
     }
 
     private void afficher() {
-        med = DataStore.getByNom(nom);
+        med = DataStore.getById(this, idMedicament);
         if (med == null) {
             finish();
             return;
@@ -111,13 +106,10 @@ public class DetailMedicamentActivity extends AppCompatActivity {
     private void confirmerSuppression() {
         new AlertDialog.Builder(this)
                 .setTitle(R.string.delete_title)
-                .setMessage(getString(R.string.delete_msg, nom))
+                .setMessage(getString(R.string.delete_msg, med.getNom()))
                 .setPositiveButton(R.string.yes, (d, w) -> {
-                    int pos = DataStore.medicaments.indexOf(med);
-                    DataStore.medicaments.remove(med);
-                    Intent data = new Intent();
-                    data.putExtra("position", pos);
-                    setResult(RESULT_OK, data);
+                    DataStore.delete(this, med);
+                    setResult(RESULT_OK);
                     finish();
                 })
                 .setNegativeButton(R.string.no, null)

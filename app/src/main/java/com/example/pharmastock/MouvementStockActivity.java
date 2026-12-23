@@ -24,12 +24,14 @@ import androidx.appcompat.widget.Toolbar;
 
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.List;
 
 public class MouvementStockActivity extends AppCompatActivity {
 
     private Spinner spMedicament;
     private RadioGroup rgType;
     private EditText etQuantite, etDate, etHeure;
+    private List<Medicament> medicaments;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -49,18 +51,22 @@ public class MouvementStockActivity extends AppCompatActivity {
         etHeure = findViewById(R.id.etHeure);
         Button btnValider = findViewById(R.id.btnValider);
 
-        // Spinner des médicaments
+        // Spinner des médicaments (lus depuis la base)
+        medicaments = DataStore.getAll(this);
         ArrayList<String> noms = new ArrayList<>();
-        for (Medicament m : DataStore.medicaments) noms.add(m.getNom());
+        for (Medicament m : medicaments) noms.add(m.getNom());
         ArrayAdapter<String> adapter =
                 new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, noms);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spMedicament.setAdapter(adapter);
 
-        // Présélection du médicament reçu en extra
-        String nomRecu = getIntent().getStringExtra("nom_medicament");
-        if (nomRecu != null && noms.contains(nomRecu)) {
-            spMedicament.setSelection(noms.indexOf(nomRecu));
+        // Présélection du médicament reçu (par son identifiant)
+        int idRecu = getIntent().getIntExtra("id_medicament", -1);
+        for (int i = 0; i < medicaments.size(); i++) {
+            if (medicaments.get(i).getId() == idRecu) {
+                spMedicament.setSelection(i);
+                break;
+            }
         }
 
         // DatePickerDialog
@@ -83,8 +89,9 @@ public class MouvementStockActivity extends AppCompatActivity {
     }
 
     private void valider() {
-        Medicament m = DataStore.getByNom((String) spMedicament.getSelectedItem());
-        if (m == null) return;
+        int index = spMedicament.getSelectedItemPosition();
+        if (index < 0 || index >= medicaments.size()) return;
+        Medicament m = medicaments.get(index);
 
         int saisie;
         try {
@@ -104,11 +111,13 @@ public class MouvementStockActivity extends AppCompatActivity {
             Toast.makeText(this, R.string.err_stock, Toast.LENGTH_SHORT).show();
             return;
         }
-        if (etDate.getText().toString().trim().isEmpty()) {
+        final String date = etDate.getText().toString().trim();
+        final String heure = etHeure.getText().toString().trim();
+        if (date.isEmpty()) {
             etDate.setError(getString(R.string.err_required));
             return;
         }
-        if (etHeure.getText().toString().trim().isEmpty()) {
+        if (heure.isEmpty()) {
             etHeure.setError(getString(R.string.err_required));
             return;
         }
@@ -121,10 +130,15 @@ public class MouvementStockActivity extends AppCompatActivity {
                 .setPositiveButton(R.string.yes, (d, w) -> {
                     int nouvelle = entree ? m.getQuantite() + qte : m.getQuantite() - qte;
                     m.setQuantite(nouvelle);
+                    DataStore.save(this, m);
 
-                    Intent result = new Intent();
-                    result.putExtra("quantite", nouvelle);
-                    setResult(RESULT_OK, result);
+                    // Historique : date, heure, type et quantité sont enregistrés
+                    DataStore.enregistrerMouvement(this, new MouvementStock(
+                            m.getId(),
+                            entree ? MouvementStock.ENTREE : MouvementStock.SORTIE,
+                            qte, date, heure));
+
+                    setResult(RESULT_OK);
                     finish();
                 })
                 .setNegativeButton(R.string.no, null)

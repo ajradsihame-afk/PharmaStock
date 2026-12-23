@@ -63,7 +63,7 @@ public class AjoutModifMedicamentActivity extends AppCompatActivity {
         }
 
         if (modeModif) {
-            existant = DataStore.getByNom(getIntent().getStringExtra("nom_medicament"));
+            existant = DataStore.getById(this, getIntent().getIntExtra("id_medicament", -1));
             if (existant != null) {
                 etNom.setText(existant.getNom());
                 spCategorie.setSelection(Arrays.asList(DataStore.CATEGORIES).indexOf(existant.getCategorie()));
@@ -139,8 +139,9 @@ public class AjoutModifMedicamentActivity extends AppCompatActivity {
             existant.setFournisseur(fournisseur);
             existant.setDateExpiration(date);
             existant.setOrdonnance(ordonnance);
+            DataStore.save(this, existant);
         } else {
-            DataStore.medicaments.add(new Medicament(nom, categorie, quantite, prix,
+            DataStore.save(this, new Medicament(nom, categorie, quantite, prix,
                     seuil, date, fournisseur, ordonnance));
         }
 
